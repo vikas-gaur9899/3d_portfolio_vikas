@@ -1,6 +1,6 @@
 import React from "react";
 import {useState} from "react";
-import Svg from "./svg";
+
 import { navLinks } from "../constants/index";
 
 const NavItems = ({onclick = ()=>{}})=>{
