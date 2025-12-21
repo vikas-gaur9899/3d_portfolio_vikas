@@ -55,7 +55,7 @@ const Projects = () => {
             target="_blank"
             rel="noreferrer"
           >
-            <p text-white>Check Live Site</p>
+            <p className=' text-white'>Check Live Site</p>
             <img src="/assets/arrow-up.png" alt="arrow" className="w-3 h-3" />
           </a>
 
@@ -77,7 +77,7 @@ const Projects = () => {
             <Center>
               <Suspense fallback={<CanvasLoader />}>
                 <group scale={2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-                  <DemoComputer texture="/assets/default.png" />
+                  <DemoComputer  />
                 </group>
               </Suspense>
             </Center>

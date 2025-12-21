@@ -17,52 +17,45 @@ const Contact = () => {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
+  e.preventDefault();
+  setLoading(true);
 
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: 'vikas',
-          from_email: form.email,
-          to_email: 'vikasgaur9650146472@gmail.com',
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
-      )
-      .then(
-        () => {
-          setLoading(false);
-          showAlert({
-            show: true,
-            text: 'Thank you for your message 😃',
-            type: 'success',
-          });
+  emailjs
+    .send(
+      import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+      {
+        name: form.name,
+        from_email: form.email,
+        message: form.message,
+      },
+      import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
+    )
+    .then(() => {
+      setLoading(false);
 
-          setTimeout(() => {
-            hideAlert(false);
-            setForm({
-              name: '',
-              email: '',
-              message: '',
-            });
-          }, [3000]);
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
+      showAlert({
+        show: true,
+        text: 'Thank you for your message 😃',
+        type: 'success',
+      });
 
-          showAlert({
-            show: true,
-            text: "I didn't receive your message 😢",
-            type: 'danger',
-          });
-        },
-      );
-  };
+      setTimeout(() => {
+        hideAlert();
+        setForm({ name: '', email: '', message: '' });
+      }, 3000);
+    })
+    .catch((error) => {
+      setLoading(false);
+      console.error('EmailJS error:', error);
+
+      showAlert({
+        show: true,
+        text: "I didn't receive your message 😢",
+        type: 'danger',
+      });
+    });
+};
 
   return (
     <section className="c-space my-20" id="contact">
