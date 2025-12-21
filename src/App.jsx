@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "./sections/Navbarpg";
-import Hero from "./sections/hero";
+import Hero from "./sections/Heropg";
 import About from "./sections/about";
 import Contact from "./sections/contact";
 import Projects from "./sections/projects";
