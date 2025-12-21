@@ -15,8 +15,9 @@ const ReactLogo = (props)=> {
   console.log("hello");
   
   return (
-    <Float dispose={null}>
-      <group  {...props} scale={0.01}  >
+    <Float  floatIntensity={1} floatingRange={[-0.2, 0.2]} >
+        <group {...props} dispose={null}>
+      <group  scale={0.01}  >
         <mesh 
           castShadow
           receiveShadow
@@ -26,6 +27,7 @@ const ReactLogo = (props)=> {
           rotation={[0, 0, -Math.PI / 2]}
           scale={[39.166, 39.166, 52.734]}
         />
+      </group>
       </group>
     </Float>
   )
