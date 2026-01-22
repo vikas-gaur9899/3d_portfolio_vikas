@@ -13,6 +13,7 @@ const Hero = ()=>{
      const isSmall = useMediaQuery({ maxWidth: 440 });
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1024 });
+  ///////// i will do it later 
 //               const { camZ , poscX , poscY } = useControls("camera",{
 //   camZ: { value: 60, min: 10, max: 200, step: 1 },
 //   poscX: { value: -60, min: -20, max: 20, step: 0.5 },
